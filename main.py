@@ -1,5 +1,5 @@
 from fastapi import FastAPI , HTTPException , Depends  ,status 
-from schemas import postbase, postresponse
+from schemas import postcreate, postresponse 
 from sqlalchemy import select
 from typing import Annotated
 from database import get_db , AsyncSession , base ,engine
@@ -54,8 +54,8 @@ async def get_post(post_id:int,_user_name:str,db:Annotated[AsyncSession,Depends(
 
 
 
-@app.post('/posts',response_model=postbase,name='create_post',status_code=status.HTTP_201_CREATED)
-async def create_post(post:postbase,db:Annotated[AsyncSession,Depends(get_db)]):
+@app.post('/posts',response_model=postcreate,name='create_post',status_code=status.HTTP_201_CREATED)
+async def create_post(post:postcreate,db:Annotated[AsyncSession,Depends(get_db)]):
     new_post=models.post(
         title=post.title,
         content=post.content,
